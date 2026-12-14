@@ -1,14 +1,17 @@
 <?php
 require 'config/ligacao.php';
 
-$titulo = 'Reservar | Gestão Hoteleira';
+$titulo = 'Reservar';
 
 $hoteis = $pdo->query('SELECT hotel_id, name FROM Hotels ORDER BY name')->fetchAll();
 
-// Se vier de um cartão "Reservar aqui", o hotel já fica escolhido
-$hotelEscolhido = (int) ($_GET['hotel_id'] ?? 0);
+// Se vier de um botão "Reservar aqui", o hotel já fica escolhido
+$hotel_escolhido = 0;
+if (isset($_GET['hotel_id'])) {
+    $hotel_escolhido = (int) $_GET['hotel_id'];
+}
 
-$hoje   = date('Y-m-d');
+$hoje = date('Y-m-d');
 $amanha = date('Y-m-d', strtotime('+1 day'));
 
 include 'includes/cabecalho.php';
@@ -22,22 +25,22 @@ include 'includes/cabecalho.php';
             <label for="hotel_id">Hotel</label>
             <select id="hotel_id" name="hotel_id" required>
                 <option value="">Escolhe um hotel</option>
-                <?php foreach ($hoteis as $hotel): ?>
-                    <option value="<?= (int) $hotel['hotel_id'] ?>" <?= $hotel['hotel_id'] == $hotelEscolhido ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($hotel['name']) ?>
+                <?php foreach ($hoteis as $hotel) { ?>
+                    <option value="<?php echo $hotel['hotel_id']; ?>" <?php if ($hotel['hotel_id'] == $hotel_escolhido) { echo 'selected'; } ?>>
+                        <?php echo htmlspecialchars($hotel['name']); ?>
                     </option>
-                <?php endforeach; ?>
+                <?php } ?>
             </select>
         </div>
 
         <div class="linha">
             <div>
                 <label for="checkin">Data de entrada</label>
-                <input type="date" id="checkin" name="checkin" min="<?= $hoje ?>" value="<?= $hoje ?>" required>
+                <input type="date" id="checkin" name="checkin" min="<?php echo $hoje; ?>" value="<?php echo $hoje; ?>" required>
             </div>
             <div>
                 <label for="checkout">Data de saída</label>
-                <input type="date" id="checkout" name="checkout" min="<?= $amanha ?>" value="<?= $amanha ?>" required>
+                <input type="date" id="checkout" name="checkout" min="<?php echo $amanha; ?>" value="<?php echo $amanha; ?>" required>
             </div>
         </div>
 
@@ -56,20 +59,4 @@ include 'includes/cabecalho.php';
     </form>
 </section>
 
-<script>
-    // A data de saída tem de ser sempre pelo menos 1 dia depois da entrada
-    const entrada = document.getElementById('checkin');
-    const saida = document.getElementById('checkout');
-
-    entrada.addEventListener('change', function () {
-        const dia = new Date(entrada.value);
-        dia.setDate(dia.getDate() + 1);
-        const minimo = dia.toISOString().slice(0, 10);
-        saida.min = minimo;
-        if (saida.value < minimo) {
-            saida.value = minimo;
-        }
-    });
-</script>
-
-<?php include 'includes/rodape.php'; ?>
+<?php include 'includes/rodape.php'; ?>s

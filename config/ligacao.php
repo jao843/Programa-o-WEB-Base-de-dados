@@ -1,21 +1,32 @@
 <?php
-// Dados de acesso ao MySQL (os mesmos que usas no Workbench)
-$host = 'localhost';
-$porta = '3306';
-$baseDados = 'Gestao_Hoteleira';
-$utilizador = 'root';
-$password = 'qwerty123';
+// Descobre onde o site está a correr
+$endereco = $_SERVER['HTTP_HOST'];
+
+if (strpos($endereco, 'localhost') === 0) {
+    // No teu PC (Workbench)
+    $host = 'localhost';
+    $porta = '3306';
+    $baseDados = 'u506280443_rubjoabd';
+    $utilizador = 'u506280443_rubjoa';
+    $password = '$v9@BK0VHO';
+} else {
+    // Online na Hostinger
+    $host = 'localhost';
+    $porta = '3306';
+    $baseDados = 'u506280443_rubjoabd';
+    $utilizador = 'u506280443_rubjoa';
+    $password = '$v9@BK0VHO';
+}
 
 try {
-    // Cria a ligação com PDO
     $pdo = new PDO(
         "mysql:host=$host;port=$porta;dbname=$baseDados;charset=utf8mb4",
         $utilizador,
         $password,
         [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,      // Mostra erros como exceções
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Resultados como arrays com nomes
-            PDO::ATTR_EMULATE_PREPARES => false               // Consultas preparadas a sério (proteção SQL Injection)
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
 } catch (PDOException $e) {
