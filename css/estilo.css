@@ -196,4 +196,37 @@ input, select {
     .linha {
         grid-template-columns: 1fr;
     }
+<<<<<<< HEAD
 }
+
+/* Login e conta */
+.erro {
+    color: #a40000;
+    background: #fdecec;
+    border: 1px solid #e0a0a0;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.ligacao-extra {
+    margin-top: 15px;
+}
+
+.sair {
+    display: inline;
+    color: #fff;
+    margin-left: 15px;
+}
+
+.sair button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: underline;
+    margin-left: 8px;
+}
+=======
+}
+>>>>>>> b98e065deadb6e33a5e4fe66ad1e2fa262cc3f47

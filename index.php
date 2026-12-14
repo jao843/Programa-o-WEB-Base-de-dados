@@ -1,4 +1,8 @@
+
 <?php
+require 'includes/auth.php';
+exigirLogin();
+
 $titulo = 'Início';
 include 'includes/cabecalho.php';
 ?>
