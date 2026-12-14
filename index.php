@@ -1,7 +1,10 @@
 <?php
+<<<<<<< HEAD
 require 'includes/auth.php';
 exigirLogin();
 
+=======
+>>>>>>> b98e065deadb6e33a5e4fe66ad1e2fa262cc3f47
 $titulo = 'Início';
 include 'includes/cabecalho.php';
 ?>

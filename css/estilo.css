@@ -196,6 +196,7 @@ input, select {
     .linha {
         grid-template-columns: 1fr;
     }
+<<<<<<< HEAD
 }
 
 /* Login e conta */
@@ -226,3 +227,6 @@ input, select {
     text-decoration: underline;
     margin-left: 8px;
 }
+=======
+}
+>>>>>>> b98e065deadb6e33a5e4fe66ad1e2fa262cc3f47
