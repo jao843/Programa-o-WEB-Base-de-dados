@@ -17,6 +17,11 @@
             <a href="index.php">Início</a>
             <a href="hoteis.php">Hotéis</a>
             <a href="reservar.php">Reservar</a>
+
+            <?php if (($_SESSION['perfil'] ?? '') == 'admin') { ?>
+                <a href="gestao.php">Gestão</a>
+            <?php } ?>
+
             <?php if (utilizadorLigado()) { ?>
                 <form action="logout.php" method="post" class="sair">
                     <?php echo campoToken(); ?>
