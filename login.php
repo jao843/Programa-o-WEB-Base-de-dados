@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <?php
 require 'config/ligacao.php';
 require 'includes/auth.php';
@@ -87,7 +86,6 @@ include 'includes/cabecalho.php';
 </section>
 
 <?php include 'includes/rodape.php'; ?>
-=======
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,4 +97,3 @@ include 'includes/cabecalho.php';
     
 </body>
 </html>
->>>>>>> b98e065deadb6e33a5e4fe66ad1e2fa262cc3f47
