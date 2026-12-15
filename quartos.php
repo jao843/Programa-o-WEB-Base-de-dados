@@ -1,6 +1,31 @@
 <?php
 require 'config/ligacao.php';
 require 'includes/funcoes.php';
+require 'includes/auth.php';
+
+$dadosCliente = [
+    'first_name' => '',
+    'last_name' => '',
+    'email' => '',
+    'phone' => '',
+    'birth_date' => ''
+];
+
+if (utilizadorLigado() && ($_SESSION['perfil'] ?? '') == 'cliente') {
+    $stmt = $pdo->prepare("
+        SELECT first_name, last_name, email, phone, birth_date
+        FROM Customers
+        WHERE customer_id = ?
+    ");
+
+    $stmt->execute([$_SESSION['user_id']]);
+    $cliente = $stmt->fetch();
+
+    if ($cliente) {
+        $dadosCliente = $cliente;
+    }
+}
+
 
 // Dados que vêm do formulário
 $hotel_id = (int) ($_GET['hotel_id'] ?? 0);
@@ -114,31 +139,49 @@ include 'includes/cabecalho.php';
             </div>
 
             <h3>Os teus dados</h3>
+            
             <div class="linha">
-                <div>
-                    <label for="first_name">Primeiro nome</label>
-                    <input type="text" id="first_name" name="first_name" maxlength="100" required>
-                </div>
+                    <div>
+                        <label for="first_name">Primeiro nome</label>
+                        <input type="text" id="first_name" name="first_name"
+                            maxlength="100"
+                            value="<?php echo htmlspecialchars($dadosCliente['first_name'] ?? ''); ?>"
+                            required>
+                    </div>
+
                 <div>
                     <label for="last_name">Último nome</label>
-                    <input type="text" id="last_name" name="last_name" maxlength="100" required>
+                    <input type="text" id="last_name" name="last_name"
+                        maxlength="100"
+                        value="<?php echo htmlspecialchars($dadosCliente['last_name'] ?? ''); ?>"
+                        required>
                 </div>
             </div>
 
             <div class="linha">
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" maxlength="150" required>
+                    <input type="email" id="email" name="email"
+                        maxlength="150"
+                        value="<?php echo htmlspecialchars($dadosCliente['email'] ?? ''); ?>"
+                        required>
                 </div>
+
                 <div>
                     <label for="phone">Número de telefone</label>
-                    <input type="tel" id="phone" name="phone" maxlength="30" required>
+                    <input type="tel" id="phone" name="phone"
+                        maxlength="30"
+                        value="<?php echo htmlspecialchars($dadosCliente['phone'] ?? ''); ?>"
+                        required>
                 </div>
             </div>
 
             <div>
                 <label for="birth_date">Data de nascimento</label>
-                <input type="date" id="birth_date" name="birth_date" max="<?php echo date('Y-m-d'); ?>" required>
+                <input type="date" id="birth_date" name="birth_date"
+                    max="<?php echo date('Y-m-d'); ?>"
+                    value="<?php echo htmlspecialchars($dadosCliente['birth_date'] ?? ''); ?>"
+                    required>
             </div>
 
             <button type="submit" class="botao">Confirmar reserva</button>
