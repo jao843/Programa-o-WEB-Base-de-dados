@@ -35,21 +35,21 @@ function enviarCodigo($pdo, $email)
     }
 
     try {
-        $mail = new PHPMailer(true);
-        $mail->isSMTP();
-        $mail->Host = SMTP_HOST;
-        $mail->Port = SMTP_PORT;
-        $mail->SMTPAuth = true;
-        $mail->Username = EMAIL_REMETENTE;
-        $mail->Password = SMTP_PASSWORD;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->CharSet = 'UTF-8';
-        $mail->setFrom(EMAIL_REMETENTE, 'Gestão Hoteleira');
-        $mail->addAddress($email);
-        $mail->Subject = 'O teu código de verificação';
-        $mail->Body = "O teu código é: $codigo\nÉ válido durante 10 minutos.";
-        $mail->send();
-        return true;
+            $cabecalhos = "From: no-reply@rubjoa.antrob.eu\r\n"
+                . "Content-Type: text/plain; charset=UTF-8";
+
+    $enviado = mail(
+        $email,
+        'Codigo de verificacao',
+        "O teu código é: $codigo\nÉ válido durante 10 minutos.",
+        $cabecalhos
+    );
+
+    if (!$enviado) {
+        $pdo->prepare('DELETE FROM Login_Codes WHERE email = ?')->execute([$email]);
+    }
+
+    return $enviado;
     } catch (Exception $e) {
         error_log($e->getMessage());
         $pdo->prepare('DELETE FROM Login_Codes WHERE email = ?')->execute([$email]);
