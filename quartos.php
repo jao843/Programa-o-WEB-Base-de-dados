@@ -195,7 +195,12 @@ include 'includes/cabecalho.php';
                     value="<?php echo htmlspecialchars($dadosCliente['birth_date'] ?? ''); ?>"
                     required>
             </div>
-
+                <?php if (eAdmin($pdo)) { ?>
+                    <div>
+                        <label for="notes">Notas (só admin)</label>
+                        <textarea id="notes" name="notes" rows="3" maxlength="500"></textarea>
+                    </div>
+                <?php } ?>
             <button type="submit" class="botao">Confirmar reserva</button>
         </form>
     <?php } ?>

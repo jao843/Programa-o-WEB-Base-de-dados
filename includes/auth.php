@@ -1,4 +1,5 @@
 <?php
+
 // Sessão e login
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
@@ -12,6 +13,16 @@ if (session_status() === PHP_SESSION_NONE) {
 function utilizadorLigado()
 {
     return isset($_SESSION['user_id']);
+}
+
+function eAdmin($pdo)
+{
+    if (!utilizadorLigado() || ($_SESSION['perfil'] ?? '') != 'admin') {
+        return false;
+    }
+    $stmt = $pdo->prepare('SELECT COUNT(*) FROM Employees WHERE employee_id = ? AND active = 1');
+    $stmt->execute([$_SESSION['user_id']]);
+    return $stmt->fetchColumn() > 0;
 }
 
 // Chamar no topo das páginas que precisam de login

@@ -1,6 +1,7 @@
 <?php
 require 'config/ligacao.php';
 require 'includes/funcoes.php';
+require 'includes/auth.php';
 
 // Só aceita dados enviados pelo formulário
 if ($_SERVER['REQUEST_METHOD'] != 'POST') {
@@ -21,8 +22,21 @@ $email = trim($_POST['email'] ?? '');
 $telefone = trim($_POST['phone'] ?? '');
 $nascimento = $_POST['birth_date'] ?? '';
 
+// Notas: só são aceites se quem faz a reserva for admin
+$notas = null;
+if (eAdmin($pdo)) {
+    $notas = trim(str_replace("\r\n", "\n", $_POST['notes'] ?? ''));
+    if ($notas === '') {
+        $notas = null;
+    }
+}
+
 // Validar
 $erros = array();
+
+if ($notas !== null && mb_strlen($notas) > 500) {
+    $erros[] = 'As notas não podem ter mais de 500 caracteres.';
+}
 
 if ($room_id < 1) {
     $erros[] = 'Escolhe um quarto.';
@@ -112,20 +126,19 @@ if ($cliente) {
     $stmt = $pdo->prepare('
         INSERT INTO Customers (first_name, last_name, birth_date, email, phone, pass)
         VALUES (?, ?, ?, ?, ?, \'\')
-        INSERT INTO Customers (first_name, last_name, birth_date, email, phone)
-        VALUES (?, ?, ?, ?, ?)
     ');
     $stmt->execute([$nome, $apelido, $nascimento, $email, $telefone]);
     $cliente_id = $pdo->lastInsertId();
 }
 
 // Criar a reserva (estado 2 = Confirmed)
+// Criar a reserva
 $stmt = $pdo->prepare('
     INSERT INTO Reservations
         (customer_id, reservation_status_id, room_id, hotel_id, reservation_date,
          expected_checkin_date, expected_checkout_date, number_of_guests,
-         adults, children, daily_price)
-    VALUES (?, 1, ?, ?, NOW(), ?, ?, ?, ?, ?, ?)
+         adults, children, daily_price, notes)
+    VALUES (?, 1, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?)
 ');
 $stmt->execute([
     $cliente_id,
@@ -136,7 +149,8 @@ $stmt->execute([
     $hospedes,
     $adultos,
     $criancas,
-    precoDiaria($quarto['room_type_id'])
+    precoDiaria($quarto['room_type_id']),
+    $notas
 ]);
 $reserva_id = $pdo->lastInsertId();
 
