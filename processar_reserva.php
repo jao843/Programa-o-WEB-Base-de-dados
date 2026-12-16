@@ -110,13 +110,10 @@ if ($cliente) {
     $stmt->execute([$telefone, $cliente_id]);
 } else {
     $stmt = $pdo->prepare('
-<<<<<<< HEAD
         INSERT INTO Customers (first_name, last_name, birth_date, email, phone, pass)
         VALUES (?, ?, ?, ?, ?, \'\')
-=======
         INSERT INTO Customers (first_name, last_name, birth_date, email, phone)
         VALUES (?, ?, ?, ?, ?)
->>>>>>> b98e065deadb6e33a5e4fe66ad1e2fa262cc3f47
     ');
     $stmt->execute([$nome, $apelido, $nascimento, $email, $telefone]);
     $cliente_id = $pdo->lastInsertId();
@@ -128,7 +125,7 @@ $stmt = $pdo->prepare('
         (customer_id, reservation_status_id, room_id, hotel_id, reservation_date,
          expected_checkin_date, expected_checkout_date, number_of_guests,
          adults, children, daily_price)
-    VALUES (?, 2, ?, ?, NOW(), ?, ?, ?, ?, ?, ?)
+    VALUES (?, 1, ?, ?, NOW(), ?, ?, ?, ?, ?, ?)
 ');
 $stmt->execute([
     $cliente_id,
