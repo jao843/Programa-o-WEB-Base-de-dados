@@ -256,12 +256,6 @@ input, select, textarea {
     margin-bottom: 15px;
 }
 
-/* Largura maior do painel de gestão */
-.contentor:has(.gestao-cabecalho) {
-    max-width: 1500px;
-}
-
-/* Painel de gestão mais largo (só nesta página) */
 .contentor:has(.gestao) {
     max-width: 1500px;
 }
