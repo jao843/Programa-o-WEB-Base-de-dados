@@ -33,16 +33,33 @@ include 'includes/cabecalho.php';
             </select>
         </div>
 
+        
         <div class="linha">
             <div>
                 <label for="checkin">Data de entrada</label>
-                <input type="date" id="checkin" name="checkin" min="<?php echo $hoje; ?>" value="<?php echo $hoje; ?>" required>
+                <input
+                    type="date"
+                    id="checkin"
+                    name="checkin"
+                    min="<?php echo $hoje; ?>"
+                    value="<?php echo $hoje; ?>"
+                    required
+                >
             </div>
+
             <div>
                 <label for="checkout">Data de saída</label>
-                <input type="date" id="checkout" name="checkout" min="<?php echo $amanha; ?>" value="<?php echo $amanha; ?>" required>
+                <input
+                    type="date"
+                    id="checkout"
+                    name="checkout"
+                    min="<?php echo $amanha; ?>"
+                    value="<?php echo $amanha; ?>"
+                    required
+                >
             </div>
         </div>
+
 
         <div class="linha">
             <div>
@@ -58,5 +75,35 @@ include 'includes/cabecalho.php';
         <button type="submit" class="botao">Ver quartos disponíveis</button>
     </form>
 </section>
+
+<script>
+    const checkin = document.getElementById('checkin');
+    const checkout = document.getElementById('checkout');
+
+    function atualizarCheckout() {
+        // Checkout tem de ser pelo menos um dia depois do check-in
+        let dataMinima = new Date(checkin.value + 'T00:00:00');
+
+        dataMinima.setDate(dataMinima.getDate() + 1);
+
+        const ano = dataMinima.getFullYear();
+        const mes = String(dataMinima.getMonth() + 1).padStart(2, '0');
+        const dia = String(dataMinima.getDate()).padStart(2, '0');
+
+        const dataFormatada = ano + '-' + mes + '-' + dia;
+
+        checkout.min = dataFormatada;
+
+        // Se o checkout já não for válido, atualizar automaticamente
+        if (checkout.value <= checkin.value) {
+            checkout.value = dataFormatada;
+        }
+    }
+
+    checkin.addEventListener('change', atualizarCheckout);
+
+    atualizarCheckout();
+</script>
+
 
 <?php include 'includes/rodape.php'; ?>s

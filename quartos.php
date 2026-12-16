@@ -11,6 +11,18 @@ $dadosCliente = [
     'birth_date' => ''
 ];
 
+if (strtotime($checkin) === false) {
+    $erros[] = 'A data de entrada não é válida.';
+} elseif ($checkin < date('Y-m-d')) {
+    $erros[] = 'A data de entrada não pode ser no passado.';
+}
+
+if (strtotime($checkout) === false) {
+    $erros[] = 'A data de saída não é válida.';
+} elseif ($checkout <= $checkin) {
+    $erros[] = 'A data de saída tem de ser depois da data de entrada.';
+}
+
 if (utilizadorLigado() && ($_SESSION['perfil'] ?? '') == 'cliente') {
     $stmt = $pdo->prepare("
         SELECT first_name, last_name, email, phone, birth_date
