@@ -114,12 +114,12 @@ include 'includes/cabecalho.php';
                         <th>Email</th>
                         <th>Hotel</th>
                         <th>Quarto</th>
+                        <th>Notas</th>
                         <th>Check-in</th>
                         <th>Check-out</th>
                         <th>Hóspedes</th>
                         <th>Preço/noite</th>
                         <th>Estado</th>
-                        <th>Notas</th>
                     </tr>
                 </thead>
 
@@ -159,7 +159,7 @@ include 'includes/cabecalho.php';
                                     : 'Sem notas';
                                 ?>
                             </td>
-                            
+
                             <td>
                                 <?php
                                 echo !empty($reserva['expected_checkin_date'])
