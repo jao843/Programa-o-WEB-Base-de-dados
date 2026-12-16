@@ -20,11 +20,51 @@ if (!$stmt->fetch()) {
     exit('Acesso reservado a empregados ativos.');
 }
 
+// Trocar o estado de uma reserva
+$estados = [1 => 'Confirmed', 2 => 'Cancelled', 3 => 'Completed'];
+$erro = '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $linha = (int) ($_POST['linha'] ?? 0);
+    $novo = (int) ($_POST['estado'] ?? 0);
+
+    if (!tokenValido() || !isset($estados[$novo])) {
+        $erro = 'Não foi possível alterar o estado. Tenta novamente.';
+    } else {
+        // Se estava cancelada, o quarto pode já ter sido reservado por outra pessoa
+        $stmt = $pdo->prepare('
+            SELECT COUNT(*)
+            FROM Reservations a
+            JOIN Reservations b ON b.room_id = a.room_id
+                AND b.reservation_room_id <> a.reservation_room_id
+            WHERE a.reservation_room_id = ?
+            AND a.reservation_status_id = 2
+            AND b.reservation_status_id <> 2
+            AND b.expected_checkin_date < a.expected_checkout_date
+            AND b.expected_checkout_date > a.expected_checkin_date
+        ');
+        $stmt->execute([$linha]);
+
+        if ($novo != 2 && $stmt->fetchColumn() > 0) {
+            $erro = 'O quarto já tem outra reserva nessas datas.';
+        } else {
+            $stmt = $pdo->prepare('UPDATE Reservations SET reservation_status_id = ? WHERE reservation_room_id = ?');
+            $stmt->execute([$novo, $linha]);
+
+            // Volta à mesma pesquisa
+            header('Location: gestao.php?' . http_build_query(['pesquisa' => $_GET['pesquisa'] ?? '']));
+            exit;
+        }
+    }
+}
+
 // Pesquisar reservas
 $pesquisa = trim($_GET['pesquisa'] ?? '');
 
 $sql = "
     SELECT
+        r.reservation_room_id,
+        r.reservation_status_id,
         r.reservation_id,
         r.reservation_date,
         r.expected_checkin_date,
@@ -55,11 +95,12 @@ if ($pesquisa != '') {
             OR c.first_name LIKE ?
             OR c.last_name LIKE ?
             OR c.email LIKE ?
+            OR rs.reservation_status_id LIKE ?
             OR h.name LIKE ?
     ";
 
     $termo = "%$pesquisa%";
-    $parametros = [$termo, $termo, $termo, $termo, $termo];
+    $parametros = [$termo, $termo, $termo, $termo, $termo, $termo];
 }
 
 $sql .= " ORDER BY r.reservation_date DESC";
@@ -84,7 +125,7 @@ include 'includes/cabecalho.php';
                 type="text"
                 id="pesquisa"
                 name="pesquisa"
-                placeholder="Número, cliente, email ou hotel"
+                placeholder="Número, cliente, email, hotel ou estado"
                 value="<?php echo htmlspecialchars($pesquisa); ?>"
             >
         </div>
@@ -94,6 +135,10 @@ include 'includes/cabecalho.php';
     </form>
 
     <h2>Todas as reservas</h2>
+
+    <?php if ($erro != '') { ?>
+        <p class="erro"><?php echo htmlspecialchars($erro); ?></p>
+    <?php } ?>
 
     <p>Total de reservas: <?php echo count($reservas); ?></p>
 
@@ -188,9 +233,20 @@ include 'includes/cabecalho.php';
                             </td>
 
                            <td>
-                                <span class="estado-reserva">
-                                    <?php echo htmlspecialchars($reserva['estado'] ?? ''); ?>
-                                </span>
+                                <form method="post" action="gestao.php?<?php echo htmlspecialchars(http_build_query(['pesquisa' => $pesquisa])); ?>">
+                                    <?php echo campoToken(); ?>
+                                    <input type="hidden" name="linha" value="<?php echo (int) $reserva['reservation_room_id']; ?>">
+
+                                    <select name="estado" style="width: auto;">
+                                        <?php foreach ($estados as $id => $nome) { ?>
+                                            <option value="<?php echo $id; ?>" <?php if ($id == $reserva['reservation_status_id']) { echo 'selected'; } ?>>
+                                                <?php echo $nome; ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
+
+                                    <button type="submit" class="botao">Guardar</button>
+                                </form>
                             </td>
                     
                         </tr>
