@@ -1,6 +1,7 @@
 <?php
 require 'config/ligacao.php';
 require 'includes/auth.php';
+require 'includes/verificacao.php';
 
 if (utilizadorLigado()) {
     header('Location: index.php');
@@ -49,7 +50,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     $pdo->prepare($sql)->execute([password_hash($password, PASSWORD_DEFAULT), $conta['id']]);
                 }
 
-                iniciarSessao($conta['id'], $conta['first_name'], $conta['perfil']);
+                if (dispositivoConhecido($pdo, $conta['perfil'], $conta['id'])) {
+                    iniciarSessao($conta['id'], $conta['first_name'], $conta['perfil']);
+                }
+
+                if (enviarCodigo($pdo, $email)) {
+                    session_regenerate_id(true);
+                    $_SESSION['pendente'] = [
+                        'tipo' => 'login',
+                        'email' => $email,
+                        'perfil' => $conta['perfil'],
+                        'id' => $conta['id'],
+                        'nome' => $conta['first_name']
+                    ];
+                    header('Location: verificar.php');
+                    exit;
+                }
+
+                $erro = 'Não foi possível enviar o código por email.';
             }
         } catch (PDOException $e) {
             error_log($e->getMessage());

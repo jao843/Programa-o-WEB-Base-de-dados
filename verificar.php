@@ -1,6 +1,7 @@
 <?php
 require 'config/ligacao.php';
 require 'includes/auth.php';
+require 'includes/verificacao.php';
 
 if (utilizadorLigado()) {
     header('Location: index.php');
@@ -75,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['user_id'] = (int) $id;
         $_SESSION['perfil'] = $perfil;
         $_SESSION['nome'] = $nome;
+        lembrarDispositivo($pdo, $perfil, (int) $id);
 
         header('Location: index.php');
         exit;

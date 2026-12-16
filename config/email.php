@@ -1,4 +1,6 @@
 <?php
-// Email que envia os códigos de verificação.
-// Na Hostinger, cria esta caixa de correio no painel e troca pelo teu domínio.
+// Caixa de correio criada no painel da Hostinger
 const EMAIL_REMETENTE = 'no-reply@o-teu-dominio.pt';
+const SMTP_HOST = 'smtp.hostinger.com';
+const SMTP_PORT = 465;
+const SMTP_PASSWORD = 'passwordemailhotel';
