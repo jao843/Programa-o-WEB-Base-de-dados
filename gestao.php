@@ -95,7 +95,7 @@ if ($pesquisa != '') {
             OR c.first_name LIKE ?
             OR c.last_name LIKE ?
             OR c.email LIKE ?
-            OR rs.reservation_status_id LIKE ?
+            OR rs.designation LIKE ?
             OR h.name LIKE ?
     ";
 
