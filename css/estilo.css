@@ -261,40 +261,55 @@ input, select, textarea {
     max-width: 1500px;
 }
 
-/* Tabela de reservas */
-.tabela-responsiva {
-    width: 100%;
+/* Painel de gestão mais largo (só nesta página) */
+.contentor:has(.gestao) {
+    max-width: 1500px;
+}
+
+/* Pesquisa numa só linha */
+.gestao .formulario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    max-width: none;
+    margin: 15px 0 25px;
+}
+
+.gestao .formulario div {
+    flex: 0 1 450px;
+}
+
+/* Tabela organizada, com linhas e cabeçalho cinzento */
+.gestao .tabela-responsiva {
     overflow-x: auto;
 }
 
-.tabela-reservas {
+.gestao .tabela-reservas {
     width: 100%;
-    min-width: 1300px;
     border-collapse: collapse;
-    background: #fff;
 }
 
-.tabela-reservas th,
-.tabela-reservas td {
+.gestao .tabela-reservas th,
+.gestao .tabela-reservas td {
     border: 1px solid #ccc;
-    padding: 10px;
+    padding: 10px 12px;
     text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
-.tabela-reservas th {
+.gestao .tabela-reservas th {
     background: #eee;
 }
 
-.tabela-reservas td {
-    overflow-wrap: break-word;
+.gestao .tabela-reservas tbody tr:nth-child(even) {
+    background: #f9f9f9;
 }
 
-/* Coluna das notas */
-.tabela-reservas .coluna-notas {
-    min-width: 180px;
-    max-width: 280px;
+/* As notas podem ocupar várias linhas */
+.gestao .tabela-reservas .coluna-notas {
     white-space: normal;
-    overflow-wrap: break-word;
+    min-width: 180px;
 }
 
 /* Estado da reserva */

@@ -1,4 +1,3 @@
-
 <?php
 require 'config/ligacao.php';
 require 'includes/auth.php';
@@ -73,7 +72,7 @@ $titulo = 'Painel de Gestão';
 include 'includes/cabecalho.php';
 ?>
 
-<section class="caixa">
+<section class="caixa gestao">
 
     <h1>Painel de Gestão</h1>
     <p>Consulta de todas as reservas dos hotéis.</p>
