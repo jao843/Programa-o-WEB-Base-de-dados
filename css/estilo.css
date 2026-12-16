@@ -256,26 +256,33 @@ input, select {
     margin-bottom: 15px;
 }
 
-.tabela-responsiva {
-    overflow-x: auto;
-}
-
-
-/* Dar mais largura à página de gestão */
+/* Largura maior do painel de gestão */
 .contentor:has(.gestao-cabecalho) {
     max-width: 1500px;
 }
 
 /* Tabela de reservas */
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .tabela-reservas {
     width: 100%;
-    min-width: 1250px;
-    table-layout: auto;
+    min-width: 1300px;
+    border-collapse: collapse;
+    background: #fff;
 }
 
 .tabela-reservas th,
 .tabela-reservas td {
-    padding: 12px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.tabela-reservas th {
+    background: #eee;
 }
 
 .tabela-reservas td {
@@ -290,11 +297,19 @@ input, select {
     overflow-wrap: break-word;
 }
 
+/* Estado da reserva */
+.estado-reserva {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    font-weight: bold;
+}
 
 .gestao-etiqueta {
     font-weight: bold;
 }
 
+/* Notas */
 .linha-notas {
     font-size: 0.9rem;
     color: #666;
@@ -307,10 +322,6 @@ input, select {
 
 .botao-secundario {
     background: #666;
-}
-
-.estado-reserva {
-    font-weight: bold;
 }
 
 /* Rodapé */

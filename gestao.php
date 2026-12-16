@@ -32,6 +32,7 @@ $sql = "
         r.expected_checkout_date,
         r.number_of_guests,
         r.daily_price,
+        r.notes,
         c.first_name,
         c.last_name,
         c.email,
@@ -118,6 +119,7 @@ include 'includes/cabecalho.php';
                         <th>Hóspedes</th>
                         <th>Preço/noite</th>
                         <th>Estado</th>
+                        <th>Notas</th>
                     </tr>
                 </thead>
 
@@ -150,6 +152,14 @@ include 'includes/cabecalho.php';
                                 <?php echo htmlspecialchars($reserva['quarto'] ?? ''); ?>
                             </td>
 
+                            <td class="coluna-notas">
+                                <?php
+                                echo !empty($reserva['notes'])
+                                    ? nl2br(htmlspecialchars($reserva['notes']))
+                                    : 'Sem notas';
+                                ?>
+                            </td>
+                            
                             <td>
                                 <?php
                                 echo !empty($reserva['expected_checkin_date'])
@@ -178,9 +188,12 @@ include 'includes/cabecalho.php';
                                 ?>
                             </td>
 
-                            <td>
-                                <?php echo htmlspecialchars($reserva['estado'] ?? ''); ?>
+                           <td>
+                                <span class="estado-reserva">
+                                    <?php echo htmlspecialchars($reserva['estado'] ?? ''); ?>
+                                </span>
                             </td>
+                    
                         </tr>
 
                     <?php } ?>
