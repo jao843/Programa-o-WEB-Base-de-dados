@@ -260,22 +260,36 @@ input, select {
     overflow-x: auto;
 }
 
+
+/* Dar mais largura à página de gestão */
+.contentor:has(.gestao-cabecalho) {
+    max-width: 1500px;
+}
+
+/* Tabela de reservas */
 .tabela-reservas {
     width: 100%;
-    border-collapse: collapse;
-    background: #fff;
+    min-width: 1250px;
+    table-layout: auto;
 }
 
 .tabela-reservas th,
 .tabela-reservas td {
-    border: 1px solid #ccc;
-    padding: 8px;
-    text-align: left;
+    padding: 12px;
 }
 
-.tabela-reservas th {
-    background: #eee;
+.tabela-reservas td {
+    overflow-wrap: break-word;
 }
+
+/* Coluna das notas */
+.tabela-reservas .coluna-notas {
+    min-width: 180px;
+    max-width: 280px;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
 
 .gestao-etiqueta {
     font-weight: bold;
