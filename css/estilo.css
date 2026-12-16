@@ -303,7 +303,9 @@ input, select, textarea {
 /* As notas podem ocupar várias linhas */
 .gestao .tabela-reservas .coluna-notas {
     white-space: normal;
+    width: 220px;
     min-width: 180px;
+    overflow-wrap: anywhere;
 }
 
 /* Estado da reserva */
