@@ -102,7 +102,7 @@ if ($quarto['capacity'] < $hospedes) {
 $stmt = $pdo->prepare('
     SELECT COUNT(*) FROM Reservations
     WHERE room_id = ?
-    AND reservation_status_id <> 3
+    reservation_status_id <> 2
     AND expected_checkin_date < ?
     AND expected_checkout_date > ?
 ');

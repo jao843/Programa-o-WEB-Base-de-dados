@@ -96,7 +96,7 @@ $stmt = $pdo->prepare('
     AND r.room_id NOT IN (
         SELECT room_id FROM Reservations
         WHERE room_id IS NOT NULL
-        AND reservation_status_id <> 3
+        reservation_status_id <> 2
         AND expected_checkin_date < ?
         AND expected_checkout_date > ?
     )
