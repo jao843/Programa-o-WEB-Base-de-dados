@@ -3,9 +3,9 @@
 $endereco = $_SERVER['HTTP_HOST'];
 
 if (strpos($endereco, 'localhost') === 0) {
-    // No teu PC (Workbench)
+    //PC (Workbench)
     $host = 'localhost';
-    $porta = '3300';
+    $porta = '3306';
     $baseDados = 'hotel';
     $utilizador = 'root';
     $password = 'joaoburro';
