@@ -6,9 +6,9 @@ if (strpos($endereco, 'localhost') === 0) {
     // No teu PC (Workbench)
     $host = 'localhost';
     $porta = '3306';
-    $baseDados = 'u506280443_rubjoabd';
-    $utilizador = 'u506280443_rubjoa';
-    $password = '$v9@BK0VHO';
+    $baseDados = 'hotel';
+    $utilizador = 'root';
+    $password = 'joaoburro';
 } else {
     // Online na Hostinger
     $host = 'localhost';
